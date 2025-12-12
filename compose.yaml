@@ -1,0 +1,11 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    # For local dev auto-reload, uncomment volume mount and add --reload to command
+    # volumes:
+    #   - ./app:/app/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
